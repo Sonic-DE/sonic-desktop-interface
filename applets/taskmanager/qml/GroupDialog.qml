@@ -27,6 +27,8 @@ PlasmaCore.PopupPlasmaWindow {
             : PlasmaCore.AppletPopup.AtScreenEdges | PlasmaCore.AppletPopup.AtPanelEdges
 
     margin: (Plasmoid.containmentDisplayHints & PlasmaCore.Types.ContainmentPrefersFloatingApplets) ? Kirigami.Units.largeSpacing : 0
+    LayoutMirroring.enabled: Application.layoutDirection === Qt.RightToLeft
+    LayoutMirroring.childrenInherit: true
 
     // Closes the dialog after the window loses active focus, with a short
     // grace period so a drag can cross the gap created by floating panels.
