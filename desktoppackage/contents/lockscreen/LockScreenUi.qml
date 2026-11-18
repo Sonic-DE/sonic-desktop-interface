@@ -212,7 +212,9 @@ Item {
             } else if (uiVisible) {
                 fadeoutTimer.restart();
             }
-            if (!authenticator.suspended && !authenticator.unlocked) {
+            if (!uiVisible) {
+                authenticator.stopAuthenticating();
+            } else if (!authenticator.suspended && !authenticator.unlocked) {
                 authenticator.startAuthenticating();
             }
         }
