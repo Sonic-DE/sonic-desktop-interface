@@ -1,5 +1,9 @@
 add_definitions(-DTRANSLATION_DOMAIN=\"plasma_applet_org.kde.plasma.taskmanager\")
 
+# The QML reaches both scripts through their qmldir entries. LayoutMetrics reads its importer's items,
+# so it must be evaluated per document; TaskTools' .pragma library is past the 128 bytes Qt checks.
+set_source_files_properties(qml/code/LayoutMetrics.js qml/code/TaskTools.js PROPERTIES QT_QML_SKIP_QMLDIR_ENTRY FALSE)
+
 plasma_add_applet(org.kde.plasma.taskmanager
     QML_SOURCES
         qml/AudioStream.qml
@@ -35,11 +39,6 @@ plasma_add_applet(org.kde.plasma.taskmanager
 sonic_logging_plugin(org.kde.plasma.taskmanager org.sonicde.desktopinterface.taskmanager)
 
 kconfig_add_kcfg_files(org.kde.plasma.taskmanager ${CMAKE_SOURCE_DIR}/kcms/recentFiles/kactivitymanagerd_plugins_settings.kcfgc)
-
-ecm_qt_declare_logging_category(org.kde.plasma.taskmanager
-    HEADER log_settings.h
-    IDENTIFIER TASKMANAGER_DEBUG
-    CATEGORY_NAME org.kde.plasma.taskmanager)
 
 # FIXME Cleanup no longer used libs.
 target_link_libraries(org.kde.plasma.taskmanager PRIVATE

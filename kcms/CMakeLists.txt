@@ -28,9 +28,6 @@ add_subdirectory(qtquicksettings)
 add_subdirectory(touchscreen)
 
 add_subdirectory(workspaceoptions)
-if (KF6Baloo_FOUND)
-   add_subdirectory(baloo)
-endif()
 add_subdirectory(solid_actions)
 
 if (BUILD_KCM_MOUSE_X11)

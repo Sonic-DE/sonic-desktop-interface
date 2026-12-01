@@ -199,13 +199,6 @@ find_package(KF6ItemModels CONFIG REQUIRED)
 find_package(KSysGuard CONFIG REQUIRED)
 find_package(KF6KDED CONFIG REQUIRED)
 
-find_package(KF6Baloo ${KF6_MIN_VERSION})
-set_package_properties(KF6Baloo PROPERTIES
-    DESCRIPTION "File Searching"
-    PURPOSE "Needed to build the File Search KCM"
-    TYPE RECOMMENDED
-)
-
 find_package(X11 REQUIRED)
 set_package_properties(X11 PROPERTIES
     DESCRIPTION "X11 libraries"
@@ -299,7 +292,8 @@ endif()
 
 include(ConfigureChecks.cmake)
 
-find_package(PackageKitQt6)
+# Optional: the feature summary lists it when it is missing.
+find_package(PackageKitQt6 QUIET)
 set_package_properties(PackageKitQt6 PROPERTIES
     DESCRIPTION "Software Manager integration"
     PURPOSE "Used in the KRunner plugin installer"
@@ -364,7 +358,7 @@ list(FILTER ALL_CLANG_FORMAT_SOURCE_FILES EXCLUDE REGEX ".*\\.ccls-cache/.*")
 kde_clang_format(${ALL_CLANG_FORMAT_SOURCE_FILES})
 kde_configure_git_pre_commit_hook(CHECKS CLANG_FORMAT)
 
-feature_summary(WHAT ALL FATAL_ON_MISSING_REQUIRED_PACKAGES)
+feature_summary(WHAT ALL INCLUDE_QUIET_PACKAGES FATAL_ON_MISSING_REQUIRED_PACKAGES)
 
 find_package(XdgUserDir)
 set_package_properties(XdgUserDir PROPERTIES
