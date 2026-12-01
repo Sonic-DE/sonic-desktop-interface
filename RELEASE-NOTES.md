@@ -8,7 +8,7 @@ Sonic Desktop Interface is the heart of the SonicDE desktop: the panel, applicat
 - Quick Settings and Splash Screen now restore Silver Light - Bottom Panel and its splash screen as the defaults.
 - The desktop, its widgets and its settings pages now record their messages through SonicDE's unified logging system.
 - The File Search settings page is gone, along with the background file indexer it controlled. The application launcher's extra results now include the new file search, which finds files by name without an index.
-- Behind the scenes: a panel whose widget wants it to itself takes no other widgets and offers no Clone Panel, and a widget that leaves shortcuts to its panel has no Keyboard Shortcuts page, and the keyboard layout widget builds with compilers that don't make position-independent code by default, such as FreeBSD's, and the desktop no longer writes debugging messages about its icon layout to the session log, and the emoji picker and the date and time settings build without deprecation warnings.
+- Behind the scenes: a panel whose widget wants it to itself takes no other widgets and offers no Clone Panel, and a widget that leaves shortcuts to its panel has no Keyboard Shortcuts page, and the keyboard layout widget builds with compilers that don't make position-independent code by default, such as FreeBSD's, and the desktop no longer writes debugging messages about its icon layout to the session log, and the emoji picker and the date and time settings build without deprecation warnings, and the build finds the emoji font and builds the task manager without warnings.
 
 ## 6.8.2 (2026-11-10)
 
