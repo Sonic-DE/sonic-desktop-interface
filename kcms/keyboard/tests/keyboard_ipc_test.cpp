@@ -4,8 +4,8 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
-#include "IpcProtocol.h"
 #include "KeyboardIpcServer.h"
+#include <SonicKeyboardLayout/KeyboardLayoutIpc.h>
 
 #include <Sonic/Ipc/Client>
 #include <Sonic/Ipc/Connection>

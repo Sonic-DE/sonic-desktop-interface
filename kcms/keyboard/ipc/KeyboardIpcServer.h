@@ -15,7 +15,7 @@
 #include <functional>
 
 #include "../layoutnames.h"
-#include "IpcProtocol.h"
+#include <SonicKeyboardLayout/KeyboardLayoutIpc.h>
 
 namespace Sonic::Ipc {
 class Connection;

@@ -61,7 +61,6 @@ target_link_libraries(kded_keyboard
  )
 target_include_directories(kded_keyboard PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/ipc
-    ${CMAKE_SOURCE_DIR}/applets/keyboardlayout/ipc
 )
 target_link_libraries(kded_keyboard Qt::GuiPrivate)
 target_link_libraries(kded_keyboard keyboardlayout_ipc_protocol)
