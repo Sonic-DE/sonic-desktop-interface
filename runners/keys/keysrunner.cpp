@@ -139,7 +139,7 @@ void KeysRunner::run(const KRunner::RunnerContext & /*context*/, const KRunner::
     // DBus path can only contain ASCII characters, any non-alphanumeric char should
     // be turned into '_'
     auto isNonAscii = [](QChar ch) {
-        const char c = ch.unicode();
+        const char16_t c = ch.unicode();
         const bool isAscii = c == '_' //
             || (c >= 'A' && c <= 'Z') //
             || (c >= 'a' && c <= 'z') //
