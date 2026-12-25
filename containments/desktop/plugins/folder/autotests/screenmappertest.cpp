@@ -15,6 +15,7 @@
 #include <QTest>
 
 #include <PlasmaActivities/Consumer>
+#include <Sonic/Logging/Log>
 
 using namespace Qt::StringLiterals;
 
@@ -292,7 +293,7 @@ void ScreenMapperTest::tst_readAndSaveItemsOnActivitiesOnDisabledScreens()
 
     // Check the actual mapping result
     const QStringList mapping = m_screenMapper->disabledScreensMap();
-    qDebug() << "mapping:" << mapping;
+    sonicDebug() << "mapping:" << mapping;
 
     QCOMPARE(mapping.count(), expectedMapping.size() * expectedMapping[0].size());
 

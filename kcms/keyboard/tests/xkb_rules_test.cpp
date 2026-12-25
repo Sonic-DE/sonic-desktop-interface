@@ -10,6 +10,8 @@
 
 #include <qdom.h>
 
+#include <Sonic/Logging/Log>
+
 class RulesTest : public QObject
 {
     Q_OBJECT
@@ -36,7 +38,7 @@ private Q_SLOTS:
         for (const LayoutInfo &layoutInfo : std::as_const(Rules::self().layoutInfos)) {
             QVERIFY(!layoutInfo.name.isEmpty());
             //        	const char* desc = layoutInfo->name.toUtf8() ;
-            //        	qDebug() << layoutInfo->name;
+            //        	sonicDebug() << layoutInfo->name;
             QVERIFY(!layoutInfo.description.isEmpty());
 
             for (const VariantInfo &variantInfo : layoutInfo.variantInfos) {
@@ -142,7 +144,7 @@ private Q_SLOTS:
 
         QFile file(QStringLiteral("base2.xml"));
         if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text)) {
-            qWarning() << "Failed to open layout memory xml file for writing" << file.fileName();
+            sonicWarning() << "Failed to open layout memory xml file for writing" << file.fileName();
             QFAIL("failed");
         }
 

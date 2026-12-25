@@ -9,6 +9,10 @@
 #include <QTest>
 #include <QTextStream>
 
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.desktopinterface.plugininstaller.tests")
+
 bool fileContainsLine(const QString &fileName, const QString &line)
 {
     QFile file(fileName);
@@ -42,7 +46,7 @@ private Q_SLOTS:
         installProcess.start(executable, {"install", QFINDTESTDATA("testplugin"), "--no-confirm"});
 
         installProcess.waitForFinished();
-        qDebug() << installProcess.readAllStandardError();
+        sonicDebug() << installProcess.readAllStandardError();
         QCOMPARE(installProcess.exitStatus(), QProcess::NormalExit);
         QCOMPARE(installProcess.exitCode(), 0);
 
@@ -58,7 +62,7 @@ private Q_SLOTS:
         uninstallProcess.start(executable, {"uninstall", QFINDTESTDATA("testplugin")});
 
         uninstallProcess.waitForFinished();
-        qDebug() << uninstallProcess.readAllStandardError();
+        sonicDebug() << uninstallProcess.readAllStandardError();
         QVERIFY(!QFileInfo::exists(desktopLocation));
         QVERIFY(!QFileInfo::exists(serviceLocation));
     }
