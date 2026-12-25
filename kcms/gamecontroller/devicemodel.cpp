@@ -33,6 +33,9 @@ static bool s_polling = false;
 DeviceModel::DeviceModel(QObject *parent)
     : QAbstractListModel(parent)
 {
+    // Otherwise SDL turns SIGINT and SIGTERM into its own quit event, which nothing here reads,
+    // and System Settings doesn't end when it is told to.
+    SDL_SetHint(SDL_HINT_NO_SIGNAL_HANDLERS, "1");
     if (s_sdlLeaseCount > 0 || SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER) == 0) {
         ++s_sdlLeaseCount;
         m_hasSdlLease = true;

@@ -8,6 +8,7 @@
 #include <QTest>
 #include <SDL2/SDL.h>
 
+#include <csignal>
 #include <memory>
 
 // Keep SDL's real virtual joystick implementation, but let the DeviceModel
@@ -74,6 +75,23 @@ private:
 private Q_SLOTS:
     void initTestCase()
     {
+        // The model starts SDL here, which must not take over the signals that end the program.
+        // Qt Test handles them itself, and SDL only replaces the default, so set that first.
+        for (const int signalNumber : {SIGINT, SIGTERM}) {
+            struct sigaction defaultAction{};
+            defaultAction.sa_handler = SIG_DFL;
+            struct sigaction qtTestAction{};
+            QCOMPARE(sigaction(signalNumber, &defaultAction, &qtTestAction), 0);
+            bool started = false;
+            {
+                DeviceModel model;
+                started = SDL_WasInit(SDL_INIT_GAMECONTROLLER);
+                sigaction(signalNumber, nullptr, &defaultAction);
+            }
+            sigaction(signalNumber, &qtTestAction, nullptr);
+            QVERIFY(started);
+            QVERIFY(defaultAction.sa_handler == SIG_DFL);
+        }
         QCOMPARE(SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER), 0);
     }
 
