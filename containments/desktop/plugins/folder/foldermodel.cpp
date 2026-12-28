@@ -2105,6 +2105,16 @@ void FolderModel::openContextMenu(QQuickItem *visualParent, Qt::KeyboardModifier
     if (!m_fileItemActions) {
         m_fileItemActions = new KFileItemActions(this);
     }
+    m_fileItemActions->setParentWidget(menu);
+    m_fileItemActionsParent = menu;
+    connect(menu, &QObject::destroyed, this, [this, menu]() {
+        if (m_fileItemActionsParent == menu) {
+            m_fileItemActionsParent = nullptr;
+            if (m_fileItemActions) {
+                m_fileItemActions->setParentWidget(nullptr);
+            }
+        }
+    });
 
     if (indexes.isEmpty()) {
         menu->addAction(m_actionCollection.action(QStringLiteral("newMenu")));

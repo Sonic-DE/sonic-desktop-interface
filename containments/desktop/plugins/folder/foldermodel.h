@@ -33,6 +33,7 @@
 
 class QDrag;
 class QItemSelectionModel;
+class QMenu;
 class QQuickItem;
 
 class KFileCopyToMenu;
@@ -376,6 +377,7 @@ private:
     KActionCollection m_actionCollection;
     KNewFileMenu *m_newMenu;
     KFileItemActions *m_fileItemActions;
+    QMenu *m_fileItemActionsParent = nullptr;
     QPointer<Positioner> m_positioner;
     KFileCopyToMenu *m_copyToMenu;
     static QList<FolderModel *> s_containmentModels;
