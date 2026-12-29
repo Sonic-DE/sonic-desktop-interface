@@ -2,7 +2,7 @@
 
 Sonic Desktop Interface is the heart of the SonicDE desktop: the panel, application launcher, task manager, desktop icons, lock screen look, and the settings pages for your keyboard, mouse, touchpad, tablet and more.
 
-## Unreleased
+## 6.8.4 (2026-12-29)
 
 - Text and icons on the lock screen are sharp again. The clock and date have a stronger glow (on dark themes) or shadow (on light themes) behind them while only the wallpaper shows, and it fades away when the unlock prompt and its blurred background appear.
 - Quick Settings and Splash Screen now restore Silver Light - Bottom Panel and its splash screen as the defaults.
